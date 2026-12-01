@@ -843,6 +843,28 @@ function renderLeaderboard() {
       <span class="lb-pill">Reduction <strong>+${r.milestone_reduction}</strong></span>
       <span class="lb-pill">Dead End <strong>+${r.documented_dead_end}</strong></span>
     </div>
+    <div class="lb-gallery" role="list" aria-label="Contributors">
+      ${sorted.filter(c => !c.reference).map((c, idx) => {
+        const refutedVal = typeof c.refuted_count === "number" ? c.refuted_count.toLocaleString() : "—";
+        return `
+        <article class="lb-card" role="listitem" tabindex="0" onclick="openProfileModal('${esc(c.handle)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfileModal('${esc(c.handle)}')}">
+          <div class="lb-card-head">
+            <span class="lb-card-rank">#${idx + 1}</span>
+            ${lbAvatar(c, 42)}
+            <div class="lb-card-id">
+              <div class="lb-handle">@${esc(c.handle)}</div>
+              <div class="lb-sub">${esc(c.badge || lbSubtitle(c))}</div>
+            </div>
+          </div>
+          <dl class="lb-card-metrics">
+            <div class="lb-metric"><dt>Score</dt><dd>${c.points.toLocaleString()}</dd></div>
+            <div class="lb-metric"><dt>Verified</dt><dd>${c.solved_count}</dd></div>
+            <div class="lb-metric"><dt>Milestones</dt><dd>${c.milestones_verified}</dd></div>
+            <div class="lb-metric"><dt>Refuted</dt><dd>${refutedVal}</dd></div>
+          </dl>
+        </article>`;
+      }).join("")}
+    </div>
     <div class="lb-wrap">
       <table class="lb-table lb-rich">
         <thead>
@@ -1826,6 +1848,7 @@ function renderChrome() {
         <nav class="footer-links" aria-label="Footer">
           ${NAV_ORDER.map(k => `<a class="footer-link${PAGE === k ? " active" : ""}" href="${ROUTES[k]}" data-nav="${k}"></a>`).join("")}
           <a class="footer-link${PAGE === "benchmark" ? " active" : ""}" href="${ROUTES.benchmark}" data-nav="benchmark"></a>
+          <a class="footer-link${PAGE === "methodology" ? " active" : ""}" href="/methodology/">Methodology</a>
           <a class="footer-link" data-ui="suggest_problem" href="${GH_URL}/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
           <a class="footer-link" href="${GH_URL}" target="_blank" rel="noopener">GitHub ↗</a>
         </nav>
@@ -2166,6 +2189,25 @@ function renderVfRow(e, u, compact) {
     </div>
   </li>`;
 }
+function loadLiveCounter() {
+  const pill = $("live-counter-pill");
+  if (!pill) return;
+  fetch("/data/live.json", { cache: "no-store" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (!d || !d.updated_at) return;
+      const ageMin = Math.max(0, Math.round((Date.now() - Date.parse(d.updated_at)) / 60000));
+      if (!Number.isFinite(ageMin) || ageMin > 45) return;
+      const working = Number(d.active_contributors_60m);
+      const inCi = Number(d.open_prs_in_ci);
+      if (!Number.isFinite(working) || !Number.isFinite(inCi)) return;
+      const ago = ageMin <= 1 ? "just now" : `updated ${ageMin} min ago`;
+      pill.innerHTML = `<span class="live-pill-dot" aria-hidden="true"></span><span><strong>${working.toLocaleString()}</strong> working right now · <strong>${inCi.toLocaleString()}</strong> submissions in CI</span><span class="live-pill-age">${esc(ago)}</span>`;
+      pill.classList.remove("hidden");
+    })
+    .catch(() => {});
+}
+
 function renderVerifiedHome() {
   const host = $("verified-home");
   if (!host) return;
@@ -2389,6 +2431,7 @@ const PAGES = {
     init() {
       bindHistory();
       renderHero();
+      loadLiveCounter();
       renderStats(); renderSwarmBanner(); renderVerifiedHome(); renderFeatured(); renderExplore();
       openFromHash();
       initCosmos();

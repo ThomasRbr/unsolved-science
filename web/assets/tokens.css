@@ -1,0 +1,80 @@
+/* Unsolved Science — Design System Tokens
+ * Pure CSS custom properties (zero build step, zero external dependencies).
+ * Preserves the cosmos dark scientific aesthetic while enforcing WCAG AA contrast
+ * and restrained, tactile motion curves.
+ */
+:root {
+  /* Surfaces (cosmos dark hierarchy) */
+  --bg: #000000;
+  --bg-elevated: #0a0a0c;
+  --bg-surface: rgba(255, 255, 255, 0.032);
+  --bg-surface-hover: rgba(255, 255, 255, 0.058);
+  --bg-surface-active: rgba(255, 255, 255, 0.085);
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.10);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Text (WCAG AA >= 4.5:1 on #000000) */
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-tertiary: #8e8e98;
+
+  /* Semantic Status Palette (always paired with text + icon) */
+  --accent: #2997ff;
+  --emerald: #30d158;
+  --amber: #f5b942;
+  --rose: #ff6b6b;
+  --violet: #a78bfa;
+
+  --status-verified: var(--emerald);
+  --status-unverified: var(--amber);
+  --status-refuted: var(--rose);
+  --status-external: var(--violet);
+  --status-benchmark: var(--accent);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --text-xs: 0.72rem;
+  --text-sm: 0.84rem;
+  --text-base: 0.96rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.9rem, 3.2vw, 2.75rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.35rem;
+  --space-6: 1.75rem;
+  --space-8: 2.5rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.10) inset, 0 18px 42px rgba(0, 0, 0, 0.6);
+
+  /* Motion (Emil Kowalski principles: fast, purposeful, ease-out-quart/expo) */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}

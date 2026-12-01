@@ -26,6 +26,7 @@
   <meta name="twitter:image" content="https://unsolvedscience.org/assets/og-galaxy-v3.jpg?v=3" />
   <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/hero-galaxy-1920.avif 1920w, /assets/hero-galaxy-2560.avif 2560w, /assets/hero-galaxy-3840.avif 3840w, /assets/hero-galaxy-5120.avif 5120w" imagesizes="max(100vw, 178vh)" media="(min-width: 781px)" />
   <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/hero-galaxy-mobile-1080.avif 1080w, /assets/hero-galaxy-mobile-1440.avif 1440w, /assets/hero-galaxy-mobile-2160.avif 2160w" imagesizes="max(100vw, 57vh)" media="(max-width: 780px)" />
+  <link rel="stylesheet" href="/assets/tokens.css" />
   <link rel="stylesheet" href="/assets/styles.css" />
 </head>
 <body data-page="home" class="page-home">
@@ -60,6 +61,7 @@
         <svg class="hero-mark" viewBox="0 0 64 64" fill="none" role="img" aria-label="Unsolved Science"><path d="M49.73 26.82 A21 21 0 1 1 35.44 13.72" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle class="mark-dot" cx="51" cy="13" r="3.4" fill="currentColor"/></svg>
         <div class="hero-wordmark">UNSOLVED <span>SCIENCE</span></div>
         <div class="hero-tagline">FROM ZERO TO KNOWN</div>
+        <div class="live-pill hidden" id="live-counter-pill" aria-live="polite"></div>
       </div>
       <h1 id="hero-title" class="reveal"></h1>
       <p class="hero-sub reveal" id="hero-sub"></p>
