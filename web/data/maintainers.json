@@ -1,0 +1,11 @@
+{
+  "note": "Single source of truth for maintainer and bot accounts excluded from community contributor stats, live gauges, active-PR badges, and the public leaderboard. Maintainer-authored showcase entries are displayed as 'the maintainers' with no personal profile link.",
+  "display_label": "the maintainers",
+  "accounts": [
+    "Okidoki9903",
+    "github-actions[bot]",
+    "dependabot[bot]",
+    "unsolved-ci-reference",
+    "reference-audit"
+  ]
+}

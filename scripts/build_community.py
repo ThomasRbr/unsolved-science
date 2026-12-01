@@ -51,6 +51,7 @@ VERIFIED_PATH = WEB_DATA / "verified.json"
 EMPIRICAL_PATH = WEB_DATA / "empirical_track.json"
 BENCHMARK_PATH = WEB_DATA / "benchmark.json"
 STATEMENT_REVIEWS_PATH = WEB_DATA / "statement_reviews.json"
+MAINTAINERS_PATH = WEB_DATA / "maintainers.json"
 BENCHMARK_MIN_SUBMISSIONS = 3  # models with fewer declared submissions are grouped as "other"
 FLAGSHIP_PATH = WEB_DATA / "shards" / "flagship.json"
 BLOB_BASE = "https://github.com/Okidoki9903/unsolved-science/blob/main/"
@@ -186,6 +187,23 @@ BADGES = [("solution", "Solver"), ("milestone", "Milestone Hunter"),
 
 
 UNATTRIBUTED_HANDLE = "unattributed"
+DEFAULT_MAINTAINER_LABEL = "the maintainers"
+
+
+def load_maintainers(path: pathlib.Path | None = None) -> tuple[frozenset[str], str]:
+    """Return (lowercase excluded account set, neutral display label) from web/data/maintainers.json."""
+    target = path or MAINTAINERS_PATH
+    if not target.is_file():
+        return frozenset(), DEFAULT_MAINTAINER_LABEL
+    try:
+        raw = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return frozenset(), DEFAULT_MAINTAINER_LABEL
+    accounts = raw.get("accounts") if isinstance(raw, dict) else None
+    label = str((raw or {}).get("display_label") or DEFAULT_MAINTAINER_LABEL).strip() if isinstance(raw, dict) else DEFAULT_MAINTAINER_LABEL
+    if not isinstance(accounts, list):
+        return frozenset(), label
+    return frozenset(str(a).strip().lower() for a in accounts if str(a).strip()), label
 
 
 def effective_attribution(data: dict[str, Any]) -> tuple[str, bool]:
@@ -284,6 +302,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
     """Deterministic list of machine-checked results for the public showcase."""
     catalog = sl.catalog()
     statement_reviews = _load_statement_reviews()
+    maintainer_accounts, maintainer_label = load_maintainers()
     rows: list[tuple[pathlib.Path, dict[str, Any], dict[str, Any] | None]] = []
     if valid is not None:
         for r in valid:
@@ -321,6 +340,9 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             sub_rel = str(path)
         rec = (report or {}).get("record_status") if report else None
         attr_handle, attributed = effective_attribution(data)
+        is_maintainer = attr_handle.lower() in maintainer_accounts
+        public_handle = maintainer_label if is_maintainer else attr_handle
+        public_handle_url = None if is_maintainer else (f"https://github.com/{attr_handle}" if attributed else None)
         entry: dict[str, Any] = {
             "problem_id": pid,
             "title": prob.get("title") or pid,
@@ -329,7 +351,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             "subfield": prob.get("subfield") or "",
             "contribution_type": data["contribution_type"],
             "kind": kind,
-            "handle": attr_handle,
+            "handle": public_handle,
             "date": data.get("date") or "",
             "summary": (data.get("summary") or "").strip(),
             "submission_path": sub_rel,
@@ -337,7 +359,7 @@ def verified_showcase(valid: list[sl.Result] | None = None) -> dict[str, Any]:
             "proof_path": art_rel,
             "proof_url": (BLOB_BASE + art_rel) if art_rel else None,
             "problem_path": f"/problems/#{pid}",
-            "handle_url": f"https://github.com/{attr_handle}" if attributed else None,
+            "handle_url": public_handle_url,
         }
         if data.get("replication_of"):
             entry["replication_of"] = data["replication_of"]
@@ -404,9 +426,12 @@ def is_machine_checked_solution(r: sl.Result) -> bool:
 
 
 def contributor_entries(valid: list[sl.Result], signer: Signer) -> list[dict[str, Any]]:
+    maintainer_accounts, _ = load_maintainers()
     by_handle: dict[str, list[tuple[sl.Result, bool]]] = {}
     for r in valid:
         attr_handle, attributed = effective_attribution(r.data)
+        if attr_handle.lower() in maintainer_accounts:
+            continue  # Exclude maintainer and bot accounts from the public leaderboard.
         by_handle.setdefault(attr_handle.lower(), []).append((r, attributed))
     out = []
     for key in sorted(by_handle):

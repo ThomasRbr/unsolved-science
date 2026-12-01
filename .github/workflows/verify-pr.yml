@@ -109,6 +109,11 @@ jobs:
       - name: Honest site copy regression checks (audit #10)
         run: python tests/test_honest_copy.py
 
+      - name: Maintainer anonymity and contributor separation guard
+        env:
+          ANONYMITY_FORBIDDEN_STRINGS: ${{ vars.ANONYMITY_FORBIDDEN_STRINGS }}
+        run: python tests/test_anonymity.py
+
       - name: Governance files, licenses, citation metadata, and /methodology/ page
         run: python tests/test_governance.py
 

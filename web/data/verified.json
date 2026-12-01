@@ -16,7 +16,7 @@
       "subfield": "Artificial Intelligence & Machine Learning",
       "contribution_type": "solution",
       "kind": "lean4",
-      "handle": "Okidoki9903",
+      "handle": "the maintainers",
       "date": "2026-11-30",
       "summary": "Lean 4 formalization (core only, no sorry, standard axioms only) of @Brean0's merged proof of the 𝒜_k series from arXiv:2608.24245v2 (PR #317; the merged writeup labels this Conjecture 6, which in the paper is the general compress-with-another claim; the 𝒜_k statement is Conjecture 8). Proves that the transition maps send Q into itself for every k; that w_k = (ba)^(k+2)(ab)^(k+2) has length 4k+8 = 4n/3 and compresses q_0, q_2 and q_{2k+5} to q_2 for every k ≥ 1; and the full Conjecture 8 statement (synchronization, no shorter compressing word, uniqueness of w_k) for k = 1 and k = 2 (n = 9, 12). Synchronization and the lower bound/uniqueness for arbitrary k are not formalized.",
       "submission_path": "submissions/solutions/ARXC-30003/okidoki9903-lean4-conjecture-8-formalization.json",
@@ -24,7 +24,7 @@
       "proof_path": "submissions/solutions/ARXC-30003/artifacts/okidoki9903-lean4-conjecture-8-formalization/ARXC30003.lean",
       "proof_url": "https://github.com/Okidoki9903/unsolved-science/blob/main/submissions/solutions/ARXC-30003/artifacts/okidoki9903-lean4-conjecture-8-formalization/ARXC30003.lean",
       "problem_path": "/problems/#ARXC-30003",
-      "handle_url": "https://github.com/Okidoki9903",
+      "handle_url": null,
       "replication_of": "ARXC-30003/brean0-conjecture-6-ak-synchronizing-proof"
     },
     {
