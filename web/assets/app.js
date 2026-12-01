@@ -345,7 +345,16 @@ const UI_I18N = {
 function t() { return I18N[state.lang] || I18N.en; }
 
 function esc(s) {
-  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function jsAttr(val) {
+  return esc(JSON.stringify(val ?? ""));
 }
 
 function getProblemTitle(p) { return (state.lang === "fr" && p.title_fr) ? p.title_fr : p.title; }
@@ -1452,8 +1461,8 @@ function renderProblemModal(p) {
     </div>
 
     <div class="modal-actions">
-      <button class="btn-primary" onclick='copyText(this, ${JSON.stringify(brief)})'>${tr.copy_brief}</button>
-      <button class="btn-ghost" onclick='shareProblem(this, ${JSON.stringify(p.id)}, ${JSON.stringify(title)})'>${ui().share}</button>
+      <button type="button" class="btn-primary" onclick="copyText(this, ${jsAttr(brief)})">${tr.copy_brief}</button>
+      <button type="button" class="btn-ghost" onclick="shareProblem(this, ${jsAttr(p.id)}, ${jsAttr(title)})">${ui().share}</button>
       ${p.scinet_subfield_id ? `<a class="btn-ghost" href="/map/#${encodeURIComponent(p.scinet_subfield_id)}">${ui().view_on_map}</a>` : ""}
       <a class="btn-ghost" href="${esc(githubSubmitUrl(p))}" target="_blank" rel="noopener" title="Pre-filled submission file: GitHub forks the repo and opens the PR; CI verifies it">${esc(ui().submit_pr)}</a>
       ${src ? `<a class="btn-ghost" href="${esc(src.url)}" target="_blank" rel="noopener">${tr.open_source}</a>` : ""}
@@ -1981,8 +1990,8 @@ function problemCard(p) {
       <p class="card-desc">${esc(bodyCopy)}</p>
       <div class="impact-teaser"><span class="impact-teaser-lbl">${tr.impact_teaser_lbl}</span>${esc(imp.unlock_1)}</div>
       <div class="card-actions">
-        <button class="card-action" onclick='event.stopPropagation(); copyText(this, ${JSON.stringify("python tools/unsolved.py brief " + p.id)})'>${u.copy_cli}</button>
-        <button class="card-action" onclick='event.stopPropagation(); shareProblem(this, ${JSON.stringify(p.id)}, ${JSON.stringify(getProblemTitle(p))})'>${u.share}</button>
+        <button type="button" class="card-action" onclick="event.stopPropagation(); copyText(this, ${jsAttr("python tools/unsolved.py brief " + p.id)})">${u.copy_cli}</button>
+        <button type="button" class="card-action" onclick="event.stopPropagation(); shareProblem(this, ${jsAttr(p.id)}, ${jsAttr(getProblemTitle(p))})">${u.share}</button>
       </div>
       <div class="card-foot">
         <span>${isLive ? `<span class="live-dot">${tr.live_verifier}</span>` : `<span class="tier-badge ${esc(p.verification.tier)}" style="padding:0.12rem 0.45rem;font-size:0.64rem;">${tierLabel(p.verification.tier)}</span>`}${deadCount ? ` · <span style="color:var(--crimson)">${deadCount} dead-end</span>` : ""}</span>

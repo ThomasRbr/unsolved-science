@@ -34,6 +34,18 @@
       <h1 class="page-title" data-ui="prob_title"></h1>
       <p class="page-sub" data-ui="prob_sub"></p>
     </header>
+    <div class="toolbar-sticky" id="toolbar-sticky">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label for="search" class="sr-only">Search open problems</label>
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="search" class="search-input" id="search" autocomplete="off" />
+        </div>
+        <select class="select-ctrl" id="tier-filter" aria-label="Verification tier"></select>
+        <select class="select-ctrl" id="source-filter" aria-label="Source"></select>
+        <a class="suggest-problem-link" data-ui="suggest_problem" href="https://github.com/Okidoki9903/unsolved-science/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
+      </div>
+    </div>
     <div id="view-controls">
       <div class="top-bar-row">
         <div class="domain-bar" id="domain-bar"></div>
@@ -45,17 +57,6 @@
       <div class="impact-bar" id="impact-bar"></div>
       <div class="empirical-bar" id="empirical-bar" role="group" aria-label="Empirical / wet-lab track"></div>
     <noscript><p>Filters include High real-world impact and Ready for Wet Lab (testable predictions ready for the bench). Agent brief: <code>curl -s https://unsolvedscience.org/agent.txt</code></p></noscript>
-    </div>
-    <div class="toolbar-sticky" id="toolbar-sticky">
-      <div class="toolbar">
-        <div class="search-wrap">
-          <svg class="search-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input type="search" class="search-input" id="search" autocomplete="off" />
-        </div>
-        <select class="select-ctrl" id="tier-filter" aria-label="Verification tier"></select>
-        <select class="select-ctrl" id="source-filter" aria-label="Source"></select>
-        <a class="suggest-problem-link" data-ui="suggest_problem" href="https://github.com/Okidoki9903/unsolved-science/issues/new?template=propose-problem.yml" target="_blank" rel="noopener">Suggest a problem</a>
-      </div>
     </div>
     <div class="result-meta" id="result-meta">
       <span id="count-note">Loading catalog…</span>
