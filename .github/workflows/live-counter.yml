@@ -1,0 +1,43 @@
+name: Update live activity counter
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: live-counter
+  cancel-in-progress: false
+
+jobs:
+  update-live-json:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch 60-minute activity via single batched GraphQL query
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/update_live_counter.py --out web/data/live.json
+
+      - name: Commit web/data/live.json if changed
+        run: |
+          if [ -n "$(git status --porcelain web/data/live.json)" ]; then
+            git config user.name "Unsolved Maintainer"
+            git config user.email "maintainers@unsolved.science"
+            git add web/data/live.json
+            git commit -m "Update live activity snapshot [skip ci]"
+            git push origin HEAD:main
+          fi
